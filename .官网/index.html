@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="JobsMacOSSwiftBaseConfigDemo · Swift + AppKit · macOS 13+">
+  <title>JobsMacOSSwiftBaseConfigDemo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311625a'/%3E%3Cpath stroke='white' stroke-width='2' fill='none' d='M6 8h20v13H6zM12 25h8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand"><i><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M12 18v3M7 9l3 2-3 2m5 0h4"/></svg></i>JobsMacOSSwiftBaseConfigDemo</a>
+    <nav>
+      <a href="#lab"><span data-word="lab">交互预览</span></a>
+      <a href="#start"><span data-word="run">本地运行</span></a>
+      <a href="../JobsModules/.官网/index.html">JobsModules <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+    <div class="settings">
+      <label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg><select id="theme" aria-label="主题" data-label="theme"><option value="system" data-word="system">跟随系统</option><option value="light" data-word="light">白天</option><option value="dark" data-word="dark">黑夜</option></select></label>
+      <label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="language" aria-label="语言" data-label="language"><option value="system">🌐 跟随系统</option><option value="zh-Hans">🇨🇳 简体中文</option><option value="zh-Hant">🇨🇳 繁體中文</option><option value="bo">🇨🇳 བོད་ཡིག</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="ru">🇷🇺 Русский</option><option value="ko">🇰🇷 한국어</option></select></label>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero" id="hero">
+    <div class="intro">
+      <div class="kicker">macOS 13+ &nbsp; / &nbsp; Swift + AppKit</div>
+      <h1>Swift<br><em data-word="labs">桌面实验</em></h1>
+      <p data-word="intro">先在页面里试试窗口布局、文件面板、剪贴板和菜单栏，再用 Xcode 运行原生应用。</p>
+      <div class="actions">
+        <a class="primary" href="#lab"><span data-word="lab">交互预览</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+        <a href="../JobsModules/.官网/index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> JobsModules</a>
+      </div>
+    </div>
+    <div class="desktop" data-placement="restore">
+          <svg class="wallpaper" viewBox="0 0 640 404" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky-hero" x2="0" y2="1">
+                <stop stop-color="hsl(196 59% 61%)"/>
+                <stop offset=".5" stop-color="hsl(179 75% 90%)"/>
+                <stop offset=".72" stop-color="#ffeac4"/>
+              </linearGradient>
+              <linearGradient id="sea-hero" x2="0" y2="1">
+                <stop stop-color="hsl(185 59% 75%)"/>
+                <stop offset="1" stop-color="hsl(183 53% 36%)"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#sky-hero)" d="M0 0h640v404H0z"/>
+            <circle fill="#fff3cb" cx="527" cy="103" r="36"/>
+            <path fill="hsl(188 43% 66%)" d="m0 182 73-73 8 4 26-17 94 104 32-22 49 24 93-89 29 18 18-13 89 87 94-35 35 21v120H0Z"/>
+            <path fill="hsl(182 52% 42%)" d="M0 169q75-2 165 49t166 3q20-7 115-63l17 2 18-6 81 47 78-39v145H0Z"/>
+            <path fill="url(#sea-hero)" d="M0 242h640v162H0z"/>
+            <path fill="hsl(177 61% 29%)" d="M0 143q51-3 158 65t60 56H0Zm640-21q-19 2-39 33t-101 64q-73 29-156 40l296 2Z"/>
+            <path fill="#fff3cf" opacity=".73" d="m434 253 128 2-122 1zm-13 15 145 2-137 1zm42 10 40 1-80 1zm-290 34 94 2-120 1zm44 22 120 2-126 1zm170-36 70 1-60 1z"/>
+            <path fill="hsl(174 54% 21%)" d="M640 173q-40 23-75 103l-34 28-133 44 242 22Z"/>
+            <path fill="hsl(181 54% 15%)" d="M0 220q51 33 79 86l61 30q88 31 154 27t177-13q131-19 169-66v120H0Z"/>
+          </svg>
+          <div class="menubar"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M12 18v3M7 9l3 2-3 2m5 0h4"/></svg><b>JobsMacOSSwift</b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9q10-10 20 0M5 12q7-7 14 0M8 15q4-4 8 0M11 18q1-1 2 0"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><rect x="5" y="10" width="10" height="4" fill="currentColor"/></svg></div>
+          <div class="screen">
+            <div class="frame">
+              <div class="chrome"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><b>Swift + AppKit</b></div>
+              <div class="work">
+                <div class="rail"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M9 9v11"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8ZM2 10h20"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><path d="M6 7h3m5 0h.1m3 0h.1M11 11v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8M14 14h4m-4 3h2"/></svg></div>
+                <div class="drawing">
+                  <div class="layout"><div></div></div>
+                  <output>980 × 640</output>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tools dock"><button type="button" data-action="left" data-word="left">靠左</button>
+              <button type="button" data-action="center" data-word="center">居中</button>
+              <button type="button" data-action="right" data-word="right">靠右</button>
+              <button type="button" data-action="restore" data-word="restore">还原</button></div>
+        </div>
+  </div>
+  <section id="lab">
+    <h2><span data-word="lab">交互预览</span><small>01 / 02</small></h2>
+    <p class="note" data-word="sandbox"></p>
+    <div class="bench">
+      <div class="picks">
+          <a class="pick" href="#window" data-index="0">
+            <i class="badge window"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M9 9v11"/></svg></i>
+            <span><span data-word="window">窗口布局</span></span>
+            <kbd>⌘1</kbd>
+          </a>
+          <a class="pick" href="#files" data-index="1">
+            <i class="badge files"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8ZM2 10h20"/></svg></i>
+            <span><span data-word="files">文件面板</span></span>
+            <kbd>⌘2</kbd>
+          </a>
+          <a class="pick" href="#board" data-index="2">
+            <i class="badge board"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg></i>
+            <span><span data-word="board">剪贴板</span></span>
+            <kbd>⌘3</kbd>
+          </a>
+          <a class="pick" href="#menu" data-index="3">
+            <i class="badge menu"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><path d="M6 7h3m5 0h.1m3 0h.1M11 11v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8M14 14h4m-4 3h2"/></svg></i>
+            <span><span data-word="menu">菜单栏</span></span>
+            <kbd>⌘4</kbd>
+          </a>
+      </div>
+      <div class="stage">
+        <div class="desktop" data-placement="restore">
+          <svg class="wallpaper" viewBox="0 0 640 404" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky-lab" x2="0" y2="1">
+                <stop stop-color="hsl(196 59% 61%)"/>
+                <stop offset=".5" stop-color="hsl(179 75% 90%)"/>
+                <stop offset=".72" stop-color="#ffeac4"/>
+              </linearGradient>
+              <linearGradient id="sea-lab" x2="0" y2="1">
+                <stop stop-color="hsl(185 59% 75%)"/>
+                <stop offset="1" stop-color="hsl(183 53% 36%)"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#sky-lab)" d="M0 0h640v404H0z"/>
+            <circle fill="#fff3cb" cx="527" cy="103" r="36"/>
+            <path fill="hsl(188 43% 66%)" d="m0 182 73-73 8 4 26-17 94 104 32-22 49 24 93-89 29 18 18-13 89 87 94-35 35 21v120H0Z"/>
+            <path fill="hsl(182 52% 42%)" d="M0 169q75-2 165 49t166 3q20-7 115-63l17 2 18-6 81 47 78-39v145H0Z"/>
+            <path fill="url(#sea-lab)" d="M0 242h640v162H0z"/>
+            <path fill="hsl(177 61% 29%)" d="M0 143q51-3 158 65t60 56H0Zm640-21q-19 2-39 33t-101 64q-73 29-156 40l296 2Z"/>
+            <path fill="#fff3cf" opacity=".73" d="m434 253 128 2-122 1zm-13 15 145 2-137 1zm42 10 40 1-80 1zm-290 34 94 2-120 1zm44 22 120 2-126 1zm170-36 70 1-60 1z"/>
+            <path fill="hsl(174 54% 21%)" d="M640 173q-40 23-75 103l-34 28-133 44 242 22Z"/>
+            <path fill="hsl(181 54% 15%)" d="M0 220q51 33 79 86l61 30q88 31 154 27t177-13q131-19 169-66v120H0Z"/>
+          </svg>
+          <div class="menubar"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M12 18v3M7 9l3 2-3 2m5 0h4"/></svg><b>JobsMacOSSwift</b><button id="status" type="button" data-label="show" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><path d="M6 7h3m5 0h.1m3 0h.1M11 11v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8M14 14h4m-4 3h2"/></svg></button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9q10-10 20 0M5 12q7-7 14 0M8 15q4-4 8 0M11 18q1-1 2 0"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><rect x="5" y="10" width="10" height="4" fill="currentColor"/></svg></div>
+          <div class="screen">
+            <div class="frame">
+              <div class="chrome"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><b>JobsMacWindow</b></div>
+              <div class="work">
+                <div class="rail"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M9 9v11"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8ZM2 10h20"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><path d="M6 7h3m5 0h.1m3 0h.1M11 11v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8M14 14h4m-4 3h2"/></svg></div>
+                <div class="drawing">
+                  <div class="layout"><div></div></div>
+                  <output>JobsMacWindow</output>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="editor" hidden>
+          <input type="file" id="file" hidden>
+          <textarea id="text" data-label="draft" rows="3" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="instructions">
+        <h3 id="route"></h3>
+        <p id="hint"></p>
+        <div class="tools"><button type="button" data-action="left" data-word="left">靠左</button>
+              <button type="button" data-action="center" data-word="center">居中</button>
+              <button type="button" data-action="right" data-word="right">靠右</button>
+              <button type="button" data-action="restore" data-word="restore">还原</button>
+              <button type="button" data-action="pin" data-word="pin">置顶</button>
+              <button type="button" data-action="open" data-word="open">选择文件</button>
+              <button type="button" data-action="save" data-word="save">另存文本</button>
+              <button type="button" data-action="read" data-word="read">读取</button>
+              <button type="button" data-action="write" data-word="write">写入</button>
+              <button type="button" data-action="clear" data-word="clear">清空输入</button>
+              <button type="button" data-action="add" data-word="add">添加图标</button>
+              <button type="button" data-action="remove" data-word="remove">移除图标</button>
+              <button type="button" data-action="minimize" data-word="minimize">最小化</button>
+              <button type="button" data-action="show" data-word="show">显示窗口</button></div>
+        <output id="feedback" aria-live="polite"></output>
+        <a class="detail" href="../JobsModules/.官网/index.html#JobsMacWindow"><span>JobsMacWindow</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section id="start">
+    <h2><span data-word="run">本地运行</span><small>02 / 02</small></h2>
+    <p class="note"><span data-word="install">从工程根目录执行</span> &nbsp;·&nbsp; JobsMacOSSwift → My Mac → ⌘R</p>
+    <div class="commands">
+      <div><h3>Swift Package Manager</h3><pre><code>open JobsMacOSSwiftBaseConfigDemo.xcodeproj</code></pre></div>
+      <div><h3>CocoaPods</h3><pre><code>pod install --no-repo-update
+open JobsMacOSSwiftBaseConfigDemoPods.xcworkspace</code></pre></div>
+      <div><h3>Fastlane</h3><pre><code>cd Scripts/fastlane
+fastlane mac check
+fastlane mac build</code></pre></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>JobsMacOSSwiftBaseConfigDemo</span>
+  <a href="../JobsModules/.官网/index.html">JobsModules <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  <a href="https://github.com/JobsKits/JobsMacOSSwiftBaseConfigDemo" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+</footer>
+<div class="jump" hidden>
+  <button type="button" data-label="top" aria-label="回到顶部"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+  <button type="button" data-label="end" aria-label="到底部"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+</div>
+</body>
+</html>

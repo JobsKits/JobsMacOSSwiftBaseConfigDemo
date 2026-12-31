@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "files": [
+    ".jobs-markdown-toc/README.md",
+    ".官网/README.md",
+    ".项目相关报告/桌面资产盘点.md",
+    "AGENTS.md",
+    "JobsModules/JobsMacFiles/README.md",
+    "JobsModules/JobsMacPasteboard/README.md",
+    "JobsModules/JobsMacPreferences/README.md",
+    "JobsModules/JobsMacStatusItem/README.md",
+    "JobsModules/JobsMacWindow/README.md",
+    "JobsModules/README.md",
+    "README.md",
+    "Scripts/README.md",
+    "Scripts/ScriptsByDevTools/验证.command/README.md",
+    "Scripts/ScriptsByPods/README.md",
+    "Scripts/fastlane/README.md",
+    "Scripts/fastlane/【MacOS】🚀Fastlane.command/README.md"
+  ]
+}

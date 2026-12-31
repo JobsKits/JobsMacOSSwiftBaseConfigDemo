@@ -1,0 +1,8 @@
+# 只在这里声明依赖。目标、工程和安装钩子由 Podfile 管理。
+def byJobs
+  pod 'JobsMacWindow',      :path => 'JobsModules/JobsMacWindow',      :testspecs => ['Stability']
+  pod 'JobsMacFiles',       :path => 'JobsModules/JobsMacFiles',       :testspecs => ['Stability']
+  pod 'JobsMacPasteboard',  :path => 'JobsModules/JobsMacPasteboard',  :testspecs => ['Stability']
+  pod 'JobsMacStatusItem',  :path => 'JobsModules/JobsMacStatusItem',  :testspecs => ['Stability']
+  pod 'JobsMacPreferences', :path => 'JobsModules/JobsMacPreferences', :testspecs => ['Stability']
+end

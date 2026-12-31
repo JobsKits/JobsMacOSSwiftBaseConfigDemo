@@ -1,0 +1,30 @@
+# 本地生成的应用、依赖缓存与 Xcode 个人状态
+.build/
+.swiftpm/
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# 本机开发辅助工具的索引与安装目录
+.agents/
+.codegraph/
+.graphify-out/
+
+# 本仓库及子目录的 Graphify 图谱、报告和缓存只保留在本机。
+graphify-out/
+
+# pod install 从本仓工程派生的 Pods 工作区和依赖产物，保留 Podfile.lock。
+/Pods/
+/*BaseConfigDemoPods.xcodeproj/
+/*BaseConfigDemoPods.xcworkspace/
+
+# 站点预览、Bundler 与包管理器的本机缓存。
+/node_modules/
+/.bundle/
+/vendor/bundle/
+/build-site-preview/
+
+# 原始需求含对话记录，技术范围见公开 README 和资产盘点。
+/.项目相关报告/桌面需求.md

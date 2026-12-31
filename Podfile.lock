@@ -1,0 +1,46 @@
+PODS:
+  - JobsMacFiles (1.0.0)
+  - JobsMacFiles/Stability (1.0.0)
+  - JobsMacPasteboard (1.0.0)
+  - JobsMacPasteboard/Stability (1.0.0)
+  - JobsMacPreferences (1.0.0)
+  - JobsMacPreferences/Stability (1.0.0)
+  - JobsMacStatusItem (1.0.0)
+  - JobsMacStatusItem/Stability (1.0.0)
+  - JobsMacWindow (1.0.0)
+  - JobsMacWindow/Stability (1.0.0)
+
+DEPENDENCIES:
+  - JobsMacFiles (from `JobsModules/JobsMacFiles`)
+  - JobsMacFiles/Stability (from `JobsModules/JobsMacFiles`)
+  - JobsMacPasteboard (from `JobsModules/JobsMacPasteboard`)
+  - JobsMacPasteboard/Stability (from `JobsModules/JobsMacPasteboard`)
+  - JobsMacPreferences (from `JobsModules/JobsMacPreferences`)
+  - JobsMacPreferences/Stability (from `JobsModules/JobsMacPreferences`)
+  - JobsMacStatusItem (from `JobsModules/JobsMacStatusItem`)
+  - JobsMacStatusItem/Stability (from `JobsModules/JobsMacStatusItem`)
+  - JobsMacWindow (from `JobsModules/JobsMacWindow`)
+  - JobsMacWindow/Stability (from `JobsModules/JobsMacWindow`)
+
+EXTERNAL SOURCES:
+  JobsMacFiles:
+    :path: JobsModules/JobsMacFiles
+  JobsMacPasteboard:
+    :path: JobsModules/JobsMacPasteboard
+  JobsMacPreferences:
+    :path: JobsModules/JobsMacPreferences
+  JobsMacStatusItem:
+    :path: JobsModules/JobsMacStatusItem
+  JobsMacWindow:
+    :path: JobsModules/JobsMacWindow
+
+SPEC CHECKSUMS:
+  JobsMacFiles: 534470d1da32b5c7a870e47f9bd3ebdb7c024169
+  JobsMacPasteboard: 9d6e8f267c04c0f8eaf2d8517a9b0fdcd2789413
+  JobsMacPreferences: 7cbdbf42af2321995500f2f5edc981e2454a4eed
+  JobsMacStatusItem: d72afd256f2da174e17f059f5a5ac6fe6a057e26
+  JobsMacWindow: b4a6a3ea2cf84893e23c792a2cffa5aa57b6e245
+
+PODFILE CHECKSUM: fe162836723065bc0292fc2fcabdb886aa9a0800
+
+COCOAPODS: 1.17.0

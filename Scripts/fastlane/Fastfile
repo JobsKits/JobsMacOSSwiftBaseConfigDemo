@@ -1,0 +1,123 @@
+# 一套工程一个 Fastfile。所有路径都以本文件为准。
+require "fileutils"
+require "tmpdir"
+require "xcodeproj"
+
+skip_docs
+default_platform(:mac)
+
+scheme = "JobsMacOSSwift"
+folder = File.realpath(__dir__)
+root = File.expand_path("../..", folder)
+project = File.join(root, "#{scheme}BaseConfigDemo.xcodeproj")
+modules = File.join(root, "JobsModules")
+artifacts = File.join(folder, "artifacts")
+required = %w[JobsMacFiles JobsMacPasteboard JobsMacPreferences JobsMacStatusItem JobsMacWindow]
+
+# 只使用本仓清单。新增同层独立包时一并测试。
+packages = lambda do
+  names = Dir.children(modules).select do |name|
+    File.file?(File.join(modules, name, "Package.swift"))
+  end
+  missing = required - names
+  UI.user_error!("缺少本地包 #{missing.join(', ')}") unless missing.empty?
+  names.sort.map do |name|
+    path = File.join(modules, name)
+    manifest = File.join(path, "Package.swift")
+    UI.user_error!("请使用本工程内的真实目录和清单 #{manifest}") unless File.realpath(manifest) == manifest
+    path
+  end
+end
+
+# SwiftPM 日常构建不要求安装 Pods。只有 pods_build 读取安装状态。
+pods_workspace = lambda do
+  workspace = File.join(root, "#{scheme}BaseConfigDemoPods.xcworkspace")
+  files = %w[Podfile.lock Pods/Manifest.lock Pods/Pods.xcodeproj/project.pbxproj].map { |file| File.join(root, file) }
+  files << File.join(workspace, "contents.xcworkspacedata")
+  missing = files.find { |file| !File.file?(file) }
+  UI.user_error!("缺少 #{missing}，请先在工程根目录运行 pod install --no-repo-update") if missing
+  unless FileUtils.compare_file(files[0], files[1])
+    UI.user_error!("Podfile.lock 与 Pods/Manifest.lock 不一致，请在工程根目录重新运行 pod install --no-repo-update")
+  end
+  workspace
+end
+
+# 分开缓存两种依赖图，每次保留独立的结果包和应用。
+run_build = lambda do |task|
+  pods = task == "pods_build"
+  target = pods ? ["-workspace", pods_workspace.call] : ["-project", project]
+  configuration = task == "build" ? "Debug" : "Release"
+  derived = File.join(artifacts, "DerivedData", pods ? "Pods" : "SwiftPM")
+  FileUtils.mkdir_p(artifacts)
+  output = Dir.mktmpdir("#{task}-", artifacts)
+  UI.message("本次输出 #{output}")
+  args = ["xcodebuild", *target, "-scheme", scheme, "-configuration", configuration,
+          "-destination", "platform=macOS", "-jobs", "2", "-derivedDataPath", derived,
+          "-resultBundlePath", File.join(output, "#{task}.xcresult"),
+          "CODE_SIGN_IDENTITY=-", "CODE_SIGN_STYLE=Manual", "DEVELOPMENT_TEAM="]
+  if task == "archive"
+    archive = File.join(output, "#{scheme}.xcarchive")
+    sh(*args, "-archivePath", archive, "archive")
+    app = File.join(archive, "Products", "Applications", "#{scheme}.app")
+  else
+    sh(*args, "build")
+    built = File.join(derived, "Build", "Products", configuration, "#{scheme}.app")
+    app = File.join(output, "#{scheme}.app")
+    sh("ditto", built, app)
+  end
+  UI.user_error!("缺少主程序 #{app}") unless File.executable?(File.join(app, "Contents", "MacOS", scheme))
+  sh("codesign", "--verify", "--strict", "--deep", app)
+  UI.success(app)
+end
+
+platform :mac do
+  desc "检查 macOS 工具链、共享方案和本仓 Swift 包"
+  lane :check do
+    sh("xcodebuild", "-version")
+    sh("xcrun", "--sdk", "macosx", "--show-sdk-version")
+    sh("swift", "--version")
+    files = [File.join(project, "project.pbxproj"),
+             File.join(project, "xcshareddata", "xcschemes", "#{scheme}.xcscheme"),
+             File.join(root, "#{scheme}BaseConfigDemo", "Info.plist")]
+    files.each { |path| UI.user_error!("缺少 #{path}") unless File.file?(path) }
+    UI.success("#{scheme} · #{packages.call.size} 个本地包清单就绪")
+  end
+
+  desc "读取主 App 的 Release 版本及构建号"
+  lane :version do
+    target = Xcodeproj::Project.open(project).targets.find { |item| item.name == scheme }
+    UI.user_error!("未找到目标 #{scheme}") unless target
+    version = target.resolved_build_setting("MARKETING_VERSION")["Release"]
+    build = target.resolved_build_setting("CURRENT_PROJECT_VERSION")["Release"]
+    UI.user_error!("缺少 Release 版本或构建号") if version.to_s.empty? || build.to_s.empty?
+    UI.success("#{scheme} Release #{version} (#{build})")
+  end
+
+  desc "按目录逐个执行 JobsModules 包测试"
+  lane :test do
+    packages.call.each do |path|
+      cache = File.join(artifacts, "SwiftPM", File.basename(path))
+      sh("swift", "test", "--jobs", "2", "--package-path", path, "--scratch-path", cache)
+    end
+  end
+
+  desc "通过 SwiftPM 构建 Debug 应用"
+  lane :build do
+    run_build.call("build")
+  end
+
+  desc "通过 SwiftPM 构建 Release 应用"
+  lane :release do
+    run_build.call("release")
+  end
+
+  desc "通过 SwiftPM 生成本地签名的 Release 归档"
+  lane :archive do
+    run_build.call("archive")
+  end
+
+  desc "通过已安装的 CocoaPods 工作区构建 Release 应用"
+  lane :pods_build do
+    run_build.call("pods_build")
+  end
+end
