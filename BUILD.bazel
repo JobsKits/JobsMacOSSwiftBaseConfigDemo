@@ -1,0 +1,54 @@
+load("@rules_apple//apple:macos.bzl", "macos_application")
+load("@rules_apple//apple:versioning.bzl", "apple_bundle_version")
+load("@rules_swift//swift:swift.bzl", "swift_library")
+load("@rules_xcodeproj//xcodeproj:xcodeproj.bzl", "xcodeproj")
+load("//JobsModules:modules.bzl", "MODULE_DEPS")
+
+HOST = "JobsMacOSSwiftBaseConfigDemo"
+
+swift_library(
+    name = "Desktop",
+    srcs = glob([HOST + "/**/*.swift"]),
+    copts = ["-parse-as-library", "-swift-version", "5"],
+    module_name = "JobsMacOSSwift",
+    deps = MODULE_DEPS,
+)
+
+apple_bundle_version(
+    name = "Version",
+    build_version = "1",
+    short_version_string = "1.0",
+)
+
+macos_application(
+    name = "JobsMacOSSwiftBazel",
+    bundle_id = "com.jobskits.JobsMacOSSwiftBazel",
+    infoplists = [HOST + "/Info.plist"],
+    minimum_os_version = "13.0",
+    resources = [
+        HOST + "/其他/Resources/Jobs.icns",
+        HOST + "/其他/Resources/LabStrings.json",
+    ],
+    version = ":Version",
+    visibility = ["//visibility:public"],
+    deps = [":Desktop"],
+)
+
+alias(
+    name = "app",
+    actual = ":JobsMacOSSwiftBazel",
+)
+
+test_suite(
+    name = "tests",
+    tests = ["//JobsModules:JobsMacTests"],
+)
+
+xcodeproj(
+    name = "xcodeproj",
+    bazel_path = "./bazelw",
+    install_directory = "",
+    project_name = "JobsMacOSSwiftBazel",
+    tags = ["manual"],
+    top_level_targets = [":JobsMacOSSwiftBazel"],
+)

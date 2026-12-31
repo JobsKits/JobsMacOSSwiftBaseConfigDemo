@@ -1,0 +1,36 @@
+load("@rules_apple//apple:macos.bzl", "macos_unit_test")
+load("@rules_swift//swift:swift.bzl", "swift_library")
+load(":modules.bzl", "MODULES", "MODULE_DEPS")
+
+package(default_visibility = ["//visibility:public"])
+
+[
+    swift_library(
+        name = module,
+        srcs = glob([module + "/Sources/**/*.swift"]),
+        copts = ["-parse-as-library", "-swift-version", "5"],
+        module_name = module,
+    )
+    for module in MODULES
+]
+
+filegroup(
+    name = "all_modules",
+    srcs = MODULE_DEPS,
+)
+
+swift_library(
+    name = "ModuleTests",
+    testonly = True,
+    srcs = glob([module + "/Tests/**/*.swift" for module in MODULES]),
+    copts = ["-parse-as-library", "-swift-version", "5"],
+    deps = MODULE_DEPS,
+)
+
+macos_unit_test(
+    name = "JobsMacTests",
+    size = "small",
+    bundle_id = "com.jobskits.JobsMacOSSwiftBazelTests",
+    minimum_os_version = "13.0",
+    deps = [":ModuleTests"],
+)

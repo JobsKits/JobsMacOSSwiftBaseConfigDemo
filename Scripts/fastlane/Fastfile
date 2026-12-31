@@ -10,6 +10,7 @@ scheme = "JobsMacOSSwift"
 folder = File.realpath(__dir__)
 root = File.expand_path("../..", folder)
 project = File.join(root, "#{scheme}BaseConfigDemo.xcodeproj")
+workspace = File.join(root, "#{scheme}BaseConfigDemo.xcworkspace")
 modules = File.join(root, "JobsModules")
 artifacts = File.join(folder, "artifacts")
 required = %w[JobsMacFiles JobsMacPasteboard JobsMacPreferences JobsMacStatusItem JobsMacWindow]
@@ -29,29 +30,32 @@ packages = lambda do
   end
 end
 
-# SwiftPM 日常构建不要求安装 Pods。只有 pods_build 读取安装状态。
-pods_workspace = lambda do
-  workspace = File.join(root, "#{scheme}BaseConfigDemoPods.xcworkspace")
-  files = %w[Podfile.lock Pods/Manifest.lock Pods/Pods.xcodeproj/project.pbxproj].map { |file| File.join(root, file) }
-  files << File.join(workspace, "contents.xcworkspacedata")
-  missing = files.find { |file| !File.file?(file) }
-  UI.user_error!("缺少 #{missing}，请先在工程根目录运行 pod install --no-repo-update") if missing
-  unless FileUtils.compare_file(files[0], files[1])
-    UI.user_error!("Podfile.lock 与 Pods/Manifest.lock 不一致，请在工程根目录重新运行 pod install --no-repo-update")
+# 原工作区只接入一次宿主与 Pods。独立的包测试不依赖安装状态。
+check_workspace = lambda do
+  install = "请在工程根目录运行 pod install --no-repo-update"
+  files = %w[Podfile Podfile.deps Podfile.lock Pods/Manifest.lock Pods/Pods.xcodeproj/project.pbxproj]
+  files << "#{File.basename(project)}/project.pbxproj"
+  files << "#{File.basename(workspace)}/contents.xcworkspacedata"
+  missing = files.find { |file| !File.file?(File.join(root, file)) }
+  UI.user_error!("缺少 #{missing}，#{install}") if missing
+  unless FileUtils.compare_file(File.join(root, "Podfile.lock"), File.join(root, "Pods/Manifest.lock"))
+    UI.user_error!("Podfile.lock 与 Pods/Manifest.lock 不一致，#{install}")
   end
-  workspace
+  projects = Xcodeproj::Workspace.new_from_xcworkspace(workspace).file_references.map(&:path)
+  [File.basename(project), "Pods/Pods.xcodeproj"].each do |name|
+    UI.user_error!("工作区应只引用一次 #{name}，#{install}") unless projects.count(name) == 1
+  end
 end
 
-# 分开缓存两种依赖图，每次保留独立的结果包和应用。
+# 每次保留独立的结果包和应用。
 run_build = lambda do |task|
-  pods = task == "pods_build"
-  target = pods ? ["-workspace", pods_workspace.call] : ["-project", project]
+  check_workspace.call
   configuration = task == "build" ? "Debug" : "Release"
-  derived = File.join(artifacts, "DerivedData", pods ? "Pods" : "SwiftPM")
+  derived = File.join(artifacts, "DerivedData")
   FileUtils.mkdir_p(artifacts)
   output = Dir.mktmpdir("#{task}-", artifacts)
   UI.message("本次输出 #{output}")
-  args = ["xcodebuild", *target, "-scheme", scheme, "-configuration", configuration,
+  args = ["xcodebuild", "-workspace", workspace, "-scheme", scheme, "-configuration", configuration,
           "-destination", "platform=macOS", "-jobs", "2", "-derivedDataPath", derived,
           "-resultBundlePath", File.join(output, "#{task}.xcresult"),
           "CODE_SIGN_IDENTITY=-", "CODE_SIGN_STYLE=Manual", "DEVELOPMENT_TEAM="]
@@ -71,16 +75,16 @@ run_build = lambda do |task|
 end
 
 platform :mac do
-  desc "检查 macOS 工具链、共享方案和本仓 Swift 包"
+  desc "检查 macOS 工具链、工作区、Pods 安装状态、共享方案和本地包清单"
   lane :check do
     sh("xcodebuild", "-version")
     sh("xcrun", "--sdk", "macosx", "--show-sdk-version")
     sh("swift", "--version")
-    files = [File.join(project, "project.pbxproj"),
-             File.join(project, "xcshareddata", "xcschemes", "#{scheme}.xcscheme"),
+    check_workspace.call
+    files = [File.join(project, "xcshareddata", "xcschemes", "#{scheme}.xcscheme"),
              File.join(root, "#{scheme}BaseConfigDemo", "Info.plist")]
     files.each { |path| UI.user_error!("缺少 #{path}") unless File.file?(path) }
-    UI.success("#{scheme} · #{packages.call.size} 个本地包清单就绪")
+    UI.success("#{File.basename(workspace)} · #{packages.call.size} 个本地包清单就绪")
   end
 
   desc "读取主 App 的 Release 版本及构建号"
@@ -101,23 +105,18 @@ platform :mac do
     end
   end
 
-  desc "通过 SwiftPM 构建 Debug 应用"
+  desc "通过工程工作区构建 Debug 应用"
   lane :build do
     run_build.call("build")
   end
 
-  desc "通过 SwiftPM 构建 Release 应用"
+  desc "通过工程工作区构建 Release 应用"
   lane :release do
     run_build.call("release")
   end
 
-  desc "通过 SwiftPM 生成本地签名的 Release 归档"
+  desc "通过工程工作区生成本地签名的 Release 归档"
   lane :archive do
     run_build.call("archive")
-  end
-
-  desc "通过已安装的 CocoaPods 工作区构建 Release 应用"
-  lane :pods_build do
-    run_build.call("pods_build")
   end
 end

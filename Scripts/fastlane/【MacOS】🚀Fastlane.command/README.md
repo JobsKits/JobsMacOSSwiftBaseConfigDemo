@@ -18,11 +18,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：25（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：26（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 双击[【MacOS】🚀Fastlane.command](./【MacOS】🚀Fastlane.command)，按空回车继续。直接选择本工程的任务。用 [**fzf**](https://formulae.brew.sh/formula/fzf) 的 ↑ / ↓ 移动，回车执行，← 退回上一级，Esc 或 Ctrl+C 取消。执行结束后保留本次临时日志。[任务与产物说明](../README.md)
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、直接执行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+`check`、`build`、`release` 和 `archive` 使用 [JobsMacOSSwiftBaseConfigDemo.xcworkspace](../../../JobsMacOSSwiftBaseConfigDemo.xcworkspace)。首次使用或依赖变更后，先按[本地依赖说明](../../ScriptsByPods/README.md)运行 `pod install --no-repo-update`。查看版本和独立包测试可以直接运行。
 
 以下命令从当前目录运行。提供参数时跳过菜单，适合自动化和排查。
 

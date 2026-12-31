@@ -15,6 +15,7 @@
 "/Scripts/ScriptsByPods/README.md" filter=jobs-markdown-toc
 "/Scripts/fastlane/README.md" filter=jobs-markdown-toc
 "/Scripts/fastlane/【MacOS】🚀Fastlane.command/README.md" filter=jobs-markdown-toc
+"/Scripts/【MacOS】🚀Bazel一键构建.command/README.md" filter=jobs-markdown-toc
 # jobs-markdown-toc:end
 
 # jobs-pages:start

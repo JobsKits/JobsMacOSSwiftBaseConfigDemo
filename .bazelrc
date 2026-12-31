@@ -1,0 +1,8 @@
+common --enable_bzlmod
+common --incompatible_autoload_externally=
+build --symlink_prefix=/
+build --jobs=4
+build --disk_cache=.jobs-bazel-cache
+build --action_env=DEVELOPER_DIR
+build --macos_minimum_os=13.0
+test --test_output=errors

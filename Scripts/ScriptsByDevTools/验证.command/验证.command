@@ -1,6 +1,6 @@
 #!/bin/zsh -f
 # 脚本自述
-# - 验证.command 检查 JobsMacOSSwift 的本地包、Release 构建与临时签名。
+# - 验证.command 检查 JobsMacOSSwift 的工作区、Pods、本地包、Release 构建与临时签名。
 # - 仅在本轮临时目录保存构建产物，退出保留日志，不安装或启动 App。
 # - 直接按回车继续，Ctrl+C 取消。自动化明确传入 --yes。
 # shell: zsh
@@ -527,7 +527,7 @@ readonly SCHEME="JobsMacOSSwift"
 readonly SCRIPT_PATH="${0:A}"
 SCRIPT_DIR=""
 CODE_DIR=""
-PROJECT=""
+WORKSPACE=""
 LOG_FILE=""
 RUN_DIR=""
 RUN_ID=""
@@ -563,8 +563,8 @@ stop_check() {
 show_script_intro_and_wait() {
   detect_display
   report '1;32' "验证.command · $SCHEME"
-  report '0;32' "1、测试本工程的 JobsModules，再构建 Release 并核验本地临时签名。"
-  report '0;32' "2、仅运行包测试，不安装或启动示例 App。构建目录在退出时清除。"
+  report '0;32' "1、检查已安装的 Pods，测试 JobsModules，再从同名工作区构建 Release 并核验签名。"
+  report '0;32' "2、不会自动安装依赖或启动示例 App。构建目录在退出时清除。"
   report '0;32' "3、日志保存在系统临时目录，文件名以 $SCHEME.verify. 开头。"
   report '0;32' "4、按 Ctrl+C 取消。自动化使用 --yes，查看说明使用 --help。"
   if (( $# == 1 )); then
@@ -638,13 +638,13 @@ initialize_runtime() {
   umask 077
   SCRIPT_DIR="${SCRIPT_PATH:h}"
   CODE_DIR="${SCRIPT_DIR:h:h:h}"
-  PROJECT="$CODE_DIR/${SCHEME}BaseConfigDemo.xcodeproj"
+  WORKSPACE="$CODE_DIR/${SCHEME}BaseConfigDemo.xcworkspace"
   local base="${TMPDIR:-/tmp}"
   base="${base:A}"
   LOG_FILE="$(/usr/bin/mktemp "$base/$SCHEME.verify.XXXXXXXX")" || stop_check 74 '无法创建日志'
   RUN_DIR="$(/usr/bin/mktemp -d "$base/$SCHEME.build.XXXXXXXX")" || stop_check 74 '无法创建临时构建目录'
   RUN_ID="$(/usr/bin/stat -f '%d:%i' "$RUN_DIR")" || stop_check 74 '无法核实临时目录身份'
-  report '1;34' "工程 $PROJECT"
+  report '1;34' "工作区 $WORKSPACE"
   report '1;34' "日志 $LOG_FILE"
 }
 # 检查命令是否能执行以及工程文件是否齐全，不安装、切换或更新工具链。
@@ -653,11 +653,16 @@ check_environment() {
   for tool in swift xcodebuild codesign; do
     command -v "$tool" >/dev/null || stop_check 69 "缺少 $tool，请检查 Xcode 开发环境"
   done
-  [[ -f "$PROJECT/project.pbxproj" ]] || stop_check 66 "缺少工程文件 $PROJECT/project.pbxproj"
   cd "$CODE_DIR" || stop_check 66 "无法进入 $CODE_DIR"
+  local file install='请在工程根目录运行 pod install --no-repo-update'
+  for file in "${SCHEME}BaseConfigDemo.xcodeproj/project.pbxproj" "${WORKSPACE:t}/contents.xcworkspacedata" \
+              Podfile Podfile.deps Podfile.lock Pods/Manifest.lock Pods/Pods.xcodeproj/project.pbxproj; do
+    [[ -f "$file" ]] || stop_check 66 "缺少 $file，$install"
+  done
+  /usr/bin/cmp -s Podfile.lock Pods/Manifest.lock || stop_check 65 "Podfile.lock 与 Pods/Manifest.lock 不一致，$install"
   swift --version >> "$LOG_FILE" 2>&1 || stop_check $? '无法使用 Swift 工具链'
   xcodebuild -version >> "$LOG_FILE" 2>&1 || stop_check $? '无法使用 Xcode，请检查开发者目录'
-  report '1;32' "✔ 已找到 $SCHEME 工程和工具链"
+  report '1;32' "✔ 已检查 $SCHEME 工作区、Pods 和工具链"
 }
 # 先保存进程状态，再收尾进度。失败时显示日志尾部。
 run_stage() {
@@ -704,7 +709,7 @@ test_modules() {
 }
 # 使用当前开发环境和本地签名构建原生桌面应用。
 build_release() {
-  run_stage "$SCHEME Release" xcodebuild -jobs 2 -project "$PROJECT" -scheme "$SCHEME" \
+  run_stage "$SCHEME Release" xcodebuild -jobs 2 -workspace "$WORKSPACE" -scheme "$SCHEME" \
     -configuration Release -destination 'platform=macOS' -derivedDataPath "$RUN_DIR/DerivedData" \
     CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build
 }
@@ -724,7 +729,7 @@ main() {
   initialize_runtime # 准备本次独立临时路径。
   check_environment # 预检本机已有开发工具。
   test_modules # 验证本工程内的每个独立包。
-  build_release # 从本工程构建 Release 应用。
+  build_release # 从本工程工作区构建 Release 应用。
   check_product # 复核真实产物和签名。
 }
 main "$@"

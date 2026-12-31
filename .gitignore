@@ -15,10 +15,8 @@ xcuserdata/
 # 本仓库及子目录的 Graphify 图谱、报告和缓存只保留在本机。
 graphify-out/
 
-# pod install 从本仓工程派生的 Pods 工作区和依赖产物，保留 Podfile.lock。
+# 保留应用工程、同名工作区和 Podfile.lock，忽略本机安装的依赖。
 /Pods/
-/*BaseConfigDemoPods.xcodeproj/
-/*BaseConfigDemoPods.xcworkspace/
 
 # 站点预览、Bundler 与包管理器的本机缓存。
 /node_modules/
@@ -28,3 +26,8 @@ graphify-out/
 
 # 原始需求含对话记录，技术范围见公开 README 和资产盘点。
 /.项目相关报告/桌面需求.md
+
+# 本地 Bazel 缓存、输出链接及 rules_xcodeproj 生成工程。
+/.jobs-bazel-cache/
+/bazel-*/
+/JobsMacOSSwiftBazel.xcodeproj/

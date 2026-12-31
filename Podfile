@@ -1,55 +1,17 @@
-# CocoaPods 和 SwiftPM 使用同一套宿主源码，各自独立解析 JobsModules。
+# 原工程直接集成五个本地 Pod，JobsModules 的 Package.swift 供单包使用。
 require 'xcodeproj'
-require 'digest'
-require 'fileutils'
 
 platform :osx, '13.0'
 install! 'cocoapods', :share_schemes_for_development_pods => true
 use_frameworks! :linkage => :static
 
-# 从受版本控制的工程派生 Pods 宿主。只替换 JobsModules，本地新增的其他包保持不变。
-def jobs_pods_host(name, scheme)
-  original = File.join(__dir__, "#{name}.xcodeproj")
-  derived = File.join(__dir__, "#{name}Pods.xcodeproj")
-  shared = "xcshareddata/xcschemes/#{scheme}.xcscheme"
-  stamp = File.join(derived, '.jobs-pods-host')
-  if File.symlink?(derived) || (File.exist?(derived) && !File.file?(stamp))
-    raise Pod::Informative, "为保护已有工程，无法写入 #{derived}。请先检查同名目录。"
-  end
-
-  # 相同输入复用 CocoaPods 已集成的工程，避免读取 Podfile 时覆盖已有 xcconfig。
-  source = File.read(File.join(original, shared))
-  signature = Digest::SHA256.hexdigest(File.read(File.join(original, 'project.pbxproj')) + source + File.read(__FILE__))
-  if File.file?(stamp) && File.read(stamp) == signature &&
-      File.file?(File.join(derived, 'project.pbxproj')) && File.file?(File.join(derived, shared))
-    return File.basename(derived)
-  end
-
-  host = Xcodeproj::Project.open(original)
-  modules = host.root_object.package_references.select do |ref|
-    ref.respond_to?(:relative_path) && ref.relative_path.to_s.start_with?('JobsModules/')
-  end
-  host.targets.each do |app|
-    dependencies = app.package_product_dependencies.select { |product| modules.include?(product.package) }
-    links = app.frameworks_build_phase.files.select { |file| dependencies.include?(file.product_ref) }
-    links.each(&:remove_from_project)
-    dependencies.each(&:remove_from_project)
-  end
-  modules.each(&:remove_from_project)
-  host.save(derived)
-  FileUtils.mkdir_p(File.dirname(File.join(derived, shared)))
-  File.write(File.join(derived, shared), source.gsub("container:#{File.basename(original)}", "container:#{File.basename(derived)}"))
-  File.write(stamp, signature)
-  File.basename(derived)
-end
+project 'JobsMacOSSwiftBaseConfigDemo.xcodeproj'
+workspace 'JobsMacOSSwiftBaseConfigDemo'
 
 deps = File.join(__dir__, 'Podfile.deps')
 if File.file?(deps)
   instance_eval(File.read(deps), deps, 1)
-  scheme = 'JobsMacOSSwift'
-  project jobs_pods_host('JobsMacOSSwiftBaseConfigDemo', scheme)
-  workspace 'JobsMacOSSwiftBaseConfigDemoPods'
-  target scheme do
+  target 'JobsMacOSSwift' do
     byJobs
   end
 else

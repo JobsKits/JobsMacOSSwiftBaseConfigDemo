@@ -172,13 +172,14 @@
   </section>
   <section id="start">
     <h2><span data-word="run">本地运行</span><small>02 / 02</small></h2>
-    <p class="note"><span data-word="install">从工程根目录执行</span> &nbsp;·&nbsp; JobsMacOSSwift → My Mac → ⌘R</p>
+    <p class="note"><span data-word="install">从工程根目录执行</span> &nbsp;·&nbsp; My Mac → ⌘R</p>
     <div class="commands">
-      <div><h3>Swift Package Manager</h3><pre><code>open JobsMacOSSwiftBaseConfigDemo.xcodeproj</code></pre></div>
-      <div><h3>CocoaPods</h3><pre><code>pod install --no-repo-update
-open JobsMacOSSwiftBaseConfigDemoPods.xcworkspace</code></pre></div>
-      <div><h3>Fastlane</h3><pre><code>cd Scripts/fastlane
-fastlane mac check
+      <div><h3>CocoaPods · JobsMacOSSwift</h3><pre><code>pod install --no-repo-update
+open JobsMacOSSwiftBaseConfigDemo.xcworkspace</code></pre></div>
+      <div><h3>Bazel · JobsMacOSSwiftBazel</h3><pre><code>./build-macos.command --xcode --yes
+open JobsMacOSSwiftBazel.xcodeproj</code></pre></div>
+      <div><h3>Fastlane</h3><pre><code>pod install --no-repo-update
+cd Scripts/fastlane
 fastlane mac build</code></pre></div>
     </div>
   </section>

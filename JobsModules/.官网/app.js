@@ -467,6 +467,7 @@ function render() {
   $('#note').textContent = text[routes[selected] + 'Hint']
   $('#spm').textContent = 'JobsModules/' + name
   $('#pod').textContent = "pod '" + name + "', :path => 'JobsModules/" + name + "'"
+  $('#bazel').textContent = './bazelw build //JobsModules:' + name
   $('#test').textContent = 'swift test --package-path JobsModules/' + name
   copy.textContent = text.copy
   document.title = name + ' · JobsModules · JobsMacOSSwiftBaseConfigDemo'

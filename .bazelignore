@@ -1,0 +1,10 @@
+.git
+.codegraph
+.graphify-out
+.jobs-bazel-cache
+Pods
+build
+Scripts/fastlane/artifacts
+JobsMacOSSwiftBaseConfigDemo.xcodeproj
+JobsMacOSSwiftBaseConfigDemo.xcworkspace
+JobsMacOSSwiftBazel.xcodeproj
