@@ -706,7 +706,7 @@ function render() {
   $('.instructions .detail span').textContent = module
   const bridge = route === 'bridge'
   showBridge(bridge)
-  $('.instructions .detail').href = bridge ? './Bridge.html' : '../JobsModules/.官网/index.html#' + module
+  $('.instructions .detail').href = bridge ? './Bridge.html' : '../JobsSwiftModules/.官网/index.html#' + module
   const message = file && selected === 1 && notices.files === 'open'
     ? [file.name, file.size.toLocaleString(root.lang) + ' B', new Date(file.lastModified).toLocaleDateString(root.lang)].join(' · ')
     : text[notices[route]]

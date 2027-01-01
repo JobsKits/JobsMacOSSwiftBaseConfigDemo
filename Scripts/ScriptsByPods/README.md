@@ -20,7 +20,7 @@
 
 > 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[**CocoaPods**](https://cocoapods.org/) 把本仓 [JobsModules](../../JobsModules/README.md) 的五个本地包直接接入[原工程](../../JobsMacOSSwiftBaseConfigDemo.xcodeproj)。开发和运行统一打开 [JobsMacOSSwiftBaseConfigDemo.xcworkspace](../../JobsMacOSSwiftBaseConfigDemo.xcworkspace)。最低系统为 [**MacOS**](https://www.apple.com/macos/) 13。
+[**CocoaPods**](https://cocoapods.org/) 把本仓 [JobsSwiftModules](../../JobsSwiftModules/README.md) 的五个本地包直接接入[原工程](../../JobsMacOSSwiftBaseConfigDemo.xcodeproj)。开发和运行统一打开 [JobsMacOSSwiftBaseConfigDemo.xcworkspace](../../JobsMacOSSwiftBaseConfigDemo.xcworkspace)。最低系统为 [**MacOS**](https://www.apple.com/macos/) 13。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、安装和运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -40,7 +40,7 @@ xcodebuild -workspace JobsMacOSSwiftBaseConfigDemo.xcworkspace \
   -scheme JobsMacWindow -destination 'platform=macOS' test
 ```
 
-第二条命令使用本地 Pod 的 `Stability` 测试。其余模块将 `JobsMacWindow` 换为对应包名。仅运行一个包的 SwiftPM 测试可执行 `swift test --package-path JobsModules/JobsMacWindow`。完整回归见[本地验证](../ScriptsByDevTools/验证.command/README.md)。
+第二条命令使用本地 Pod 的 `Stability` 测试。其余模块将 `JobsMacWindow` 换为对应包名。仅运行一个包的 SwiftPM 测试可执行 `swift test --package-path JobsSwiftModules/JobsMacWindow`。完整回归见[本地验证](../ScriptsByDevTools/验证.command/README.md)。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、依赖和安装时机 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

@@ -8,4 +8,4 @@ MODULES = [
     "JobsMacWindow",
 ]
 
-MODULE_DEPS = ["//JobsModules:" + name for name in MODULES]
+MODULE_DEPS = ["//JobsSwiftModules:" + name for name in MODULES]

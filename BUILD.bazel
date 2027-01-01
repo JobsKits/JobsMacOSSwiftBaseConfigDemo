@@ -2,7 +2,7 @@ load("@rules_apple//apple:macos.bzl", "macos_application")
 load("@rules_apple//apple:versioning.bzl", "apple_bundle_version")
 load("@rules_swift//swift:swift.bzl", "swift_library")
 load("@rules_xcodeproj//xcodeproj:xcodeproj.bzl", "xcodeproj")
-load("//JobsModules:modules.bzl", "MODULE_DEPS")
+load("//JobsSwiftModules:modules.bzl", "MODULE_DEPS")
 
 HOST = "JobsMacOSSwiftBaseConfigDemo"
 
@@ -42,7 +42,7 @@ alias(
 
 test_suite(
     name = "tests",
-    tests = ["//JobsModules:JobsMacTests"],
+    tests = ["//JobsSwiftModules:JobsMacTests"],
 )
 
 xcodeproj(

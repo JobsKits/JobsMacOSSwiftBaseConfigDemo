@@ -20,11 +20,11 @@
 
 > 当前总行数：15（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[项目官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/JobsModules/) · [本地首页](./index.html) · [本地组件目录](../JobsModules/.官网/index.html)
+[项目官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/) · [组件官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/JobsSwiftModules/) · [本地首页](./index.html) · [本地组件目录](../JobsSwiftModules/.官网/index.html)
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、本地预览 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-打开本目录的 `index.html` 体验 Swift + AppKit 版的窗口、文件、剪贴板、菜单栏和[跨端交互](./index.html#bridge)示例。浏览器演示与桌面应用分开运行。真实系统交互请用 [Xcode 运行本工程](../README.md)。选择组件入口进入本仓的 [JobsModules](../JobsModules/README.md)，核对模块名、公开 API 与依赖用法。
+打开本目录的 `index.html` 体验 Swift + AppKit 版的窗口、文件、剪贴板、菜单栏和[跨端交互](./index.html#bridge)示例。浏览器演示与桌面应用分开运行。真实系统交互请用 [Xcode 运行本工程](../README.md)。选择组件入口进入本仓的 [JobsSwiftModules](../JobsSwiftModules/README.md)，核对模块名、公开 API 与依赖用法。
 
 本地运行区的常规入口为 `JobsMacOSSwiftBaseConfigDemo.xcworkspace`。使用 [Bazel](../README.md#bazel) 时按需生成 `JobsMacOSSwiftBazel.xcodeproj`。组件站按选中模块展示包路径、Pod 声明和对应的 Bazel 构建命令。
 
@@ -36,11 +36,11 @@
 
 ```zsh
 node --check .官网/app.js
-node --check JobsModules/.官网/app.js
+node --check JobsSwiftModules/.官网/app.js
 node .github/Pages/Build.mjs build-site-preview
 open build-site-preview/index.html
 ```
 
-[导出脚本](../.github/Pages/Build.mjs) 仅读取 Git 索引中的七个公开文件。检查目标目录中的 `index.html` 和 `JobsModules/index.html`，逐项测试互跳、主题、语言和窄屏显示。未暂存的修改直接打开源码页检查。推送 `main` 或手动触发 [发布工作流](../.github/workflows/website-pages.yml) 后，核对该提交的 build、deploy 和两条线上地址。
+[导出脚本](../.github/Pages/Build.mjs) 仅读取 Git 索引中的七个公开文件。检查目标目录中的 `index.html` 和 `JobsSwiftModules/index.html`，逐项测试互跳、主题、语言和窄屏显示。未暂存的修改直接打开源码页检查。推送 `main` 或手动触发 [发布工作流](../.github/workflows/website-pages.yml) 后，核对该提交的 build、deploy 和两条线上地址。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

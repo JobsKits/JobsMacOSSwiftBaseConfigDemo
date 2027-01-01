@@ -563,7 +563,7 @@ stop_check() {
 show_script_intro_and_wait() {
   detect_display
   report '1;32' "验证.command · $SCHEME"
-  report '0;32' "1、检查已安装的 Pods，测试 JobsModules，再从同名工作区构建 Release 并核验签名。"
+  report '0;32' "1、检查已安装的 Pods，测试 JobsSwiftModules，再从同名工作区构建 Release 并核验签名。"
   report '0;32' "2、不会自动安装依赖或启动示例 App。构建目录在退出时清除。"
   report '0;32' "3、日志保存在系统临时目录，文件名以 $SCHEME.verify. 开头。"
   report '0;32' "4、按 Ctrl+C 取消。自动化使用 --yes，查看说明使用 --help。"
@@ -688,10 +688,10 @@ test_modules() {
   local module manifest
   local -a manifests
   for module in JobsMacFiles JobsMacPasteboard JobsMacPreferences JobsMacStatusItem JobsMacWindow; do
-    manifest="$CODE_DIR/JobsModules/$module/Package.swift"
+    manifest="$CODE_DIR/JobsSwiftModules/$module/Package.swift"
     [[ -f "$manifest" && ! -L "$manifest" && ! -L "${manifest:h}" ]] || stop_check 66 "缺少独立清单 $module/Package.swift"
   done
-  for manifest in "$CODE_DIR"/JobsModules/*/Package.swift(N.); do
+  for manifest in "$CODE_DIR"/JobsSwiftModules/*/Package.swift(N.); do
     [[ -L "${manifest:h}" ]] && continue
     case "${manifest:h:t}" in
       node_modules|Pods|build|DerivedData) continue ;;

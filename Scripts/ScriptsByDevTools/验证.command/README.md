@@ -38,7 +38,7 @@
 | 检查项 | 范围与判定 |
 | --- | --- |
 | 工作区 | 检查原工程、工作区、两份依赖清单和已安装的 Pods 工程，对比 `Podfile.lock` 和 `Pods/Manifest.lock`。缺少依赖或锁文件不一致会在编译前停止 |
-| 包测试 | 检查 [JobsModules](../../../JobsModules/) 中 `JobsMacFiles`、`JobsMacPasteboard`、`JobsMacPreferences`、`JobsMacStatusItem` 和 `JobsMacWindow` 的清单，按一级目录逐包执行 `swift test`。后续增加的同层独立包也会执行 |
+| 包测试 | 检查 [JobsSwiftModules](../../../JobsSwiftModules/) 中 `JobsMacFiles`、`JobsMacPasteboard`、`JobsMacPreferences`、`JobsMacStatusItem` 和 `JobsMacWindow` 的清单，按一级目录逐包执行 `swift test`。后续增加的同层独立包也会执行 |
 | 应用构建 | 从 [JobsMacOSSwiftBaseConfigDemo.xcworkspace](../../../JobsMacOSSwiftBaseConfigDemo.xcworkspace) 选择 `JobsMacOSSwift` 方案运行 `xcodebuild`，使用 `Release` 配置和本机临时签名 |
 | 产物 | 核对新构建的 `JobsMacOSSwift.app`、包内同名可执行文件、`codesign --verify --deep --strict` 和 `Signature=adhoc`。本机签名不包含分发或公证验证 |
 

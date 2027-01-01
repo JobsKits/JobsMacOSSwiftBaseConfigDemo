@@ -1,6 +1,6 @@
 check	检查 macOS 工具链、工作区、Pods 安装状态、共享方案和本地包清单
 version	读取主 App 的 Release 版本及构建号
-test	运行 JobsModules 下各包的 SwiftPM 测试
+test	运行 JobsSwiftModules 下各包的 SwiftPM 测试
 build	通过工程工作区构建 Debug 应用
 release	通过工程工作区构建 Release 应用
 archive	通过工程工作区生成本地签名的 Release 归档

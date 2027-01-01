@@ -41,7 +41,7 @@ launcher='./【MacOS】🚀Fastlane.command/【MacOS】🚀Fastlane.command'
 | --- | --- |
 | `check` | 核对 [**Xcode**](https://developer.apple.com/xcode/)、macOS SDK、<u>[**Swift**](https://www.swift.org/)</u>、共享方案、`Info.plist` 及五个本地包的清单。核对工作区内宿主和 Pods 工程各出现一次，锁文件与沙盒一致 |
 | `version` | 读取 `JobsMacOSSwift` 目标的 Release 版本和构建号 |
-| `test` | 遍历 [JobsModules](../../JobsModules/README.md) 下各一级包，分别执行 `swift test`。涉及桌面控件，请在有显示器的登录会话内运行 |
+| `test` | 遍历 [JobsSwiftModules](../../JobsSwiftModules/README.md) 下各一级包，分别执行 `swift test`。涉及桌面控件，请在有显示器的登录会话内运行 |
 | `build` | 从 [JobsMacOSSwiftBaseConfigDemo.xcworkspace](../../JobsMacOSSwiftBaseConfigDemo.xcworkspace) 生成 Debug 版 `JobsMacOSSwift.app` |
 | `release` | 从同一工作区生成 Release 版 `JobsMacOSSwift.app` |
 | `archive` | 从同一工作区生成本地 Release 归档 `JobsMacOSSwift.xcarchive` |

@@ -1,4 +1,4 @@
-# 原工程直接集成五个本地 Pod，JobsModules 的 Package.swift 供单包使用。
+# 原工程直接集成五个本地 Pod，JobsSwiftModules 的 Package.swift 供单包使用。
 require 'xcodeproj'
 
 platform :osx, '13.0'

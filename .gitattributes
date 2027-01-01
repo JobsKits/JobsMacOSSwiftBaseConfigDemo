@@ -3,12 +3,12 @@
 "/.官网/README.md" filter=jobs-markdown-toc
 "/.项目相关报告/桌面资产盘点.md" filter=jobs-markdown-toc
 "/AGENTS.md" filter=jobs-markdown-toc
-"/JobsModules/JobsMacFiles/README.md" filter=jobs-markdown-toc
-"/JobsModules/JobsMacPasteboard/README.md" filter=jobs-markdown-toc
-"/JobsModules/JobsMacPreferences/README.md" filter=jobs-markdown-toc
-"/JobsModules/JobsMacStatusItem/README.md" filter=jobs-markdown-toc
-"/JobsModules/JobsMacWindow/README.md" filter=jobs-markdown-toc
-"/JobsModules/README.md" filter=jobs-markdown-toc
+"/JobsSwiftModules/JobsMacFiles/README.md" filter=jobs-markdown-toc
+"/JobsSwiftModules/JobsMacPasteboard/README.md" filter=jobs-markdown-toc
+"/JobsSwiftModules/JobsMacPreferences/README.md" filter=jobs-markdown-toc
+"/JobsSwiftModules/JobsMacStatusItem/README.md" filter=jobs-markdown-toc
+"/JobsSwiftModules/JobsMacWindow/README.md" filter=jobs-markdown-toc
+"/JobsSwiftModules/README.md" filter=jobs-markdown-toc
 "/README.md" filter=jobs-markdown-toc
 "/Scripts/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByDevTools/验证.command/README.md" filter=jobs-markdown-toc
@@ -23,7 +23,7 @@
 "/.官网/app.js" jobs-pages text eol=lf
 "/.官网/style.css" jobs-pages text eol=lf
 "/.官网/Bridge.html" jobs-pages text eol=lf
-"/JobsModules/.官网/index.html" jobs-pages text eol=lf
-"/JobsModules/.官网/app.js" jobs-pages text eol=lf
-"/JobsModules/.官网/style.css" jobs-pages text eol=lf
+"/JobsSwiftModules/.官网/index.html" jobs-pages text eol=lf
+"/JobsSwiftModules/.官网/app.js" jobs-pages text eol=lf
+"/JobsSwiftModules/.官网/style.css" jobs-pages text eol=lf
 # jobs-pages:end

@@ -20,7 +20,7 @@
 
 > 当前总行数：24（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[build-macos.command](../../build-macos.command) 指向本目录的[【MacOS】🚀Bazel一键构建.command](./【MacOS】🚀Bazel一键构建.command)。默认用 [**Bazel**](https://bazel.build/) 构建桌面应用及五个 [JobsModules](../../JobsModules/README.md) 组件，生成 `JobsMacOSSwiftBazel.zip`。日常开发仍打开 [JobsMacOSSwiftBaseConfigDemo.xcworkspace](../../JobsMacOSSwiftBaseConfigDemo.xcworkspace)。
+[build-macos.command](../../build-macos.command) 指向本目录的[【MacOS】🚀Bazel一键构建.command](./【MacOS】🚀Bazel一键构建.command)。默认用 [**Bazel**](https://bazel.build/) 构建桌面应用及五个 [JobsSwiftModules](../../JobsSwiftModules/README.md) 组件，生成 `JobsMacOSSwiftBazel.zip`。日常开发仍打开 [JobsMacOSSwiftBaseConfigDemo.xcworkspace](../../JobsMacOSSwiftBaseConfigDemo.xcworkspace)。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、准备与执行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -40,15 +40,15 @@
 | `--verify` | 先构建 `//:app`，再测试 `//:tests` | 构建失败即停止，成功后执行测试 |
 | `--xcode` 或 `--xcodeproj` | `./bazelw run //:xcodeproj` | 按需生成或更新 `JobsMacOSSwiftBazel.xcodeproj`，方案为 `JobsMacOSSwiftBazel` |
 
-仅在需要通过 Xcode 调试 Bazel 目标时使用 `--xcode`。重新生成会覆盖手工修改。请编辑[应用规则](../../BUILD.bazel)、[组件规则](../../JobsModules/BUILD.bazel)和[组件列表](../../JobsModules/modules.bzl)。常规构建和测试无需生成工程。
+仅在需要通过 Xcode 调试 Bazel 目标时使用 `--xcode`。重新生成会覆盖手工修改。请编辑[应用规则](../../BUILD.bazel)、[组件规则](../../JobsSwiftModules/BUILD.bazel)和[组件列表](../../JobsSwiftModules/modules.bzl)。常规构建和测试无需生成工程。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、组件和结果 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 在工程根目录可以单独检查一个组件，或构建全部组件。直接调用 `bazelw` 时命令立即执行。
 
 ```zsh
-./bazelw build //JobsModules:JobsMacWindow
-./bazelw build //JobsModules:all_modules
+./bazelw build //JobsSwiftModules:JobsMacWindow
+./bazelw build //JobsSwiftModules:all_modules
 ```
 
 - 应用最低支持 MacOS 13，标识符为 `com.jobskits.JobsMacOSSwiftBazel`。此入口不会自动打开应用、上传软件或修改原工作区。

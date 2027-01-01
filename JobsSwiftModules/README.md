@@ -1,4 +1,4 @@
-# JobsMacOSSwift 的 JobsModules
+# JobsMacOSSwift 的 JobsSwiftModules
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -22,7 +22,7 @@
 
 仅供 `JobsMacOSSwiftBaseConfigDemo` 从工程内相对路径解析。修改这里的代码只改变本项目。
 
-[组件官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/JobsModules/) · [本地组件目录](./.官网/index.html) · [工程首页](../.官网/index.html) · [宿主说明](../README.md)
+[组件官网](https://jobskits.github.io/JobsMacOSSwiftBaseConfigDemo/JobsSwiftModules/) · [本地组件目录](./.官网/index.html) · [工程首页](../.官网/index.html) · [宿主说明](../README.md)
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、可复用模块 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -36,7 +36,7 @@
 
 [主工作区](../JobsMacOSSwiftBaseConfigDemo.xcworkspace)由 [**CocoaPods**](https://cocoapods.org/) 直接集成原应用工程。[Podfile.deps](../Podfile.deps) 逐项引用各包的同名 `.podspec`。在仓库根目录按[安装与构建说明](../Scripts/ScriptsByPods/README.md)操作，主应用无需再添加本地 SwiftPM 产品。
 
-复用到其他项目时，复制目标包的完整目录，在 [**Xcode**](https://developer.apple.com/xcode/) 添加本地 SwiftPM 包并链接同名产品。同一目标内只链接一份实现。以下单包测试从 `JobsModules/` 目录执行。
+复用到其他项目时，复制目标包的完整目录，在 [**Xcode**](https://developer.apple.com/xcode/) 添加本地 SwiftPM 包并链接同名产品。同一目标内只链接一份实现。以下单包测试从 `JobsSwiftModules/` 目录执行。
 
 ```zsh
 swift test --package-path JobsMacWindow
@@ -45,8 +45,8 @@ swift test --package-path JobsMacWindow
 [Bazel](../README.md#bazel) 直接读取本目录的[模块清单](./modules.bzl)与[构建规则](./BUILD.bazel)。回到仓库根目录，按需编译一个组件、编译全部组件或运行整组测试。
 
 ```zsh
-./bazelw build //JobsModules:JobsMacWindow
-./bazelw build //JobsModules:all_modules
+./bazelw build //JobsSwiftModules:JobsMacWindow
+./bazelw build //JobsSwiftModules:all_modules
 ./bazelw test //:tests
 ```
 

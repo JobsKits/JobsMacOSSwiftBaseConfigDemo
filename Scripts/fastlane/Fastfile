@@ -11,7 +11,7 @@ folder = File.realpath(__dir__)
 root = File.expand_path("../..", folder)
 project = File.join(root, "#{scheme}BaseConfigDemo.xcodeproj")
 workspace = File.join(root, "#{scheme}BaseConfigDemo.xcworkspace")
-modules = File.join(root, "JobsModules")
+modules = File.join(root, "JobsSwiftModules")
 artifacts = File.join(folder, "artifacts")
 required = %w[JobsMacFiles JobsMacPasteboard JobsMacPreferences JobsMacStatusItem JobsMacWindow]
 
@@ -97,7 +97,7 @@ platform :mac do
     UI.success("#{scheme} Release #{version} (#{build})")
   end
 
-  desc "按目录逐个执行 JobsModules 包测试"
+  desc "按目录逐个执行 JobsSwiftModules 包测试"
   lane :test do
     packages.call.each do |path|
       cache = File.join(artifacts, "SwiftPM", File.basename(path))

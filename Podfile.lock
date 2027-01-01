@@ -11,28 +11,28 @@ PODS:
   - JobsMacWindow/Stability (1.0.0)
 
 DEPENDENCIES:
-  - JobsMacFiles (from `JobsModules/JobsMacFiles`)
-  - JobsMacFiles/Stability (from `JobsModules/JobsMacFiles`)
-  - JobsMacPasteboard (from `JobsModules/JobsMacPasteboard`)
-  - JobsMacPasteboard/Stability (from `JobsModules/JobsMacPasteboard`)
-  - JobsMacPreferences (from `JobsModules/JobsMacPreferences`)
-  - JobsMacPreferences/Stability (from `JobsModules/JobsMacPreferences`)
-  - JobsMacStatusItem (from `JobsModules/JobsMacStatusItem`)
-  - JobsMacStatusItem/Stability (from `JobsModules/JobsMacStatusItem`)
-  - JobsMacWindow (from `JobsModules/JobsMacWindow`)
-  - JobsMacWindow/Stability (from `JobsModules/JobsMacWindow`)
+  - JobsMacFiles (from `JobsSwiftModules/JobsMacFiles`)
+  - JobsMacFiles/Stability (from `JobsSwiftModules/JobsMacFiles`)
+  - JobsMacPasteboard (from `JobsSwiftModules/JobsMacPasteboard`)
+  - JobsMacPasteboard/Stability (from `JobsSwiftModules/JobsMacPasteboard`)
+  - JobsMacPreferences (from `JobsSwiftModules/JobsMacPreferences`)
+  - JobsMacPreferences/Stability (from `JobsSwiftModules/JobsMacPreferences`)
+  - JobsMacStatusItem (from `JobsSwiftModules/JobsMacStatusItem`)
+  - JobsMacStatusItem/Stability (from `JobsSwiftModules/JobsMacStatusItem`)
+  - JobsMacWindow (from `JobsSwiftModules/JobsMacWindow`)
+  - JobsMacWindow/Stability (from `JobsSwiftModules/JobsMacWindow`)
 
 EXTERNAL SOURCES:
   JobsMacFiles:
-    :path: JobsModules/JobsMacFiles
+    :path: JobsSwiftModules/JobsMacFiles
   JobsMacPasteboard:
-    :path: JobsModules/JobsMacPasteboard
+    :path: JobsSwiftModules/JobsMacPasteboard
   JobsMacPreferences:
-    :path: JobsModules/JobsMacPreferences
+    :path: JobsSwiftModules/JobsMacPreferences
   JobsMacStatusItem:
-    :path: JobsModules/JobsMacStatusItem
+    :path: JobsSwiftModules/JobsMacStatusItem
   JobsMacWindow:
-    :path: JobsModules/JobsMacWindow
+    :path: JobsSwiftModules/JobsMacWindow
 
 SPEC CHECKSUMS:
   JobsMacFiles: 534470d1da32b5c7a870e47f9bd3ebdb7c024169
@@ -41,6 +41,6 @@ SPEC CHECKSUMS:
   JobsMacStatusItem: d72afd256f2da174e17f059f5a5ac6fe6a057e26
   JobsMacWindow: b4a6a3ea2cf84893e23c792a2cffa5aa57b6e245
 
-PODFILE CHECKSUM: ca47f29c96c9daaae462f61ce6c0611a51b4837e
+PODFILE CHECKSUM: a63ebab9fe6d6d62828a2a4a4dbfdcac1af24695
 
 COCOAPODS: 1.17.0

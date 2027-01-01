@@ -10,8 +10,8 @@ const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8',
 assert(process.argv.length === 3, '用法 node .github/Pages/Build.mjs 新目录')
 const output = resolve(process.argv[2])
 const sites = [
-  {from: '.官网/', to: '', link: '../JobsModules/.官网/index.html', publicLink: './JobsModules/index.html'},
-  {from: 'JobsModules/.官网/', to: 'JobsModules/', link: '../../.官网/index.html', publicLink: '../index.html'}
+  {from: '.官网/', to: '', link: '../JobsSwiftModules/.官网/index.html', publicLink: './JobsSwiftModules/index.html'},
+  {from: 'JobsSwiftModules/.官网/', to: 'JobsSwiftModules/', link: '../../.官网/index.html', publicLink: '../index.html'}
 ]
 const assets = ['index.html', 'app.js', 'style.css']
 const publicFiles = site => site.to ? assets : [...assets, 'Bridge.html']
@@ -55,4 +55,4 @@ for (const [path, body] of files) {
   mkdirSync(dirname(target), {recursive: true})
   writeFileSync(target, body, {flag: 'wx'})
 }
-console.log('工程首页与 JobsModules 组件目录已导出，共', files.size, '个文件')
+console.log('工程首页与 JobsSwiftModules 组件目录已导出，共', files.size, '个文件')
