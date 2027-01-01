@@ -11,6 +11,30 @@
         "ru": "Практикум",
         "ko": "데스크톱 실험"
     },
+    "bridge": {
+        "zh-Hans": "跨端交互",
+        "zh-Hant": "跨端互動",
+        "bo": "བརྒྱུད་འབྲེལ།",
+        "en": "App bridges",
+        "ja": "相互通信",
+        "fr": "Échanges",
+        "es": "Interacción",
+        "de": "Austausch",
+        "ru": "Связь",
+        "ko": "앱 통신"
+    },
+    "bridgeHint": {
+        "zh-Hans": "先试网页回传，再连接 Unity WebGL 或 Flutter Web。",
+        "zh-Hant": "先試網頁回傳，再連接 Unity WebGL 或 Flutter Web。",
+        "bo": "དྲ་ངོས་ཀྱི་ལན་ཚོད་ལྟ་བྱས་རྗེས་ Unity WebGL ཡང་ན་ Flutter Web སྦྲེལ།",
+        "en": "Try a web reply, then connect Unity WebGL or Flutter Web.",
+        "ja": "Web の返信を試してから Unity WebGL または Flutter Web に接続します。",
+        "fr": "Testez la réponse de la page, puis connectez Unity WebGL ou Flutter Web.",
+        "es": "Prueba la respuesta web y conecta Unity WebGL o Flutter Web.",
+        "de": "Teste die Antwort der Webseite und verbinde Unity WebGL oder Flutter Web.",
+        "ru": "Проверьте ответ страницы, затем подключите Unity WebGL или Flutter Web.",
+        "ko": "웹 응답을 확인하고 Unity WebGL 또는 Flutter Web에 연결하세요."
+    },
     "window": {
         "zh-Hans": "窗口布局",
         "zh-Hant": "視窗佈局",

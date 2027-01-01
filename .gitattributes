@@ -22,6 +22,7 @@
 "/.官网/index.html" jobs-pages text eol=lf
 "/.官网/app.js" jobs-pages text eol=lf
 "/.官网/style.css" jobs-pages text eol=lf
+"/.官网/Bridge.html" jobs-pages text eol=lf
 "/JobsModules/.官网/index.html" jobs-pages text eol=lf
 "/JobsModules/.官网/app.js" jobs-pages text eol=lf
 "/JobsModules/.官网/style.css" jobs-pages text eol=lf

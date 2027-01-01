@@ -14,7 +14,8 @@ const sites = [
   {from: 'JobsModules/.官网/', to: 'JobsModules/', link: '../../.官网/index.html', publicLink: '../index.html'}
 ]
 const assets = ['index.html', 'app.js', 'style.css']
-const expected = sites.flatMap(site => assets.map(file => site.from + file))
+const publicFiles = site => site.to ? assets : [...assets, 'Bridge.html']
+const expected = sites.flatMap(site => publicFiles(site).map(file => site.from + file))
 const index = new Map()
 for (const entry of git('ls-files', '--stage', '-z', '--', ...sites.map(site => site.from)).split('\0')) {
   if (!entry) continue
@@ -32,7 +33,7 @@ assert.deepEqual(published.sort(), expected.sort(), '请核对两个站点的 .g
 
 const files = new Map()
 for (const site of sites) {
-  for (const file of assets) {
+  for (const file of publicFiles(site)) {
     const path = site.from + file
     const {mode, oid} = index.get(path)
     assert.equal(mode, '100644', path)

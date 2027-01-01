@@ -55,7 +55,8 @@ h3{font-size:23px;letter-spacing:-.035em;line-height:1.3}
 .pick:hover,.pick[aria-current]{background:var(--soft);color:var(--tone)}
 .pick[aria-current]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 25%,transparent)}
 .badge{--t:var(--h);flex:none;width:36px;height:36px;border-radius:10px;box-shadow:inset 0 1px 1px #fff6,inset 0 -1px 1px #0002;display:grid;place-items:center;color:white;background:linear-gradient(145deg,hsl(var(--t) 64% 55%),hsl(var(--t) 74% 33%))}
-.badge.files{--t:207}.badge.board{--t:24}.badge.menu{--t:259}.badge.prefs{--t:345}
+.badge.files{--t:207}.badge.board{--t:24}.badge.menu{--t:259}.badge.prefs{--t:345}.badge.bridge{--t:184}
+.stage iframe{display:block;width:100%;height:560px;border:0;border-radius:14px}
 .lights{gap:5px}
 .lights i{width:10px;height:10px;background:#ff6158;border-radius:50%}
 .lights i:nth-child(2){background:#ffbe30}.lights i:last-child{background:#29c642}

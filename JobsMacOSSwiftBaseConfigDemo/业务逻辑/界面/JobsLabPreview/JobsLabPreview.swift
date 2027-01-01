@@ -12,10 +12,22 @@ import JobsMacFiles // 展示文件属性
 @MainActor
 final class JobsLabPreview: NSView {
 
+    private var bridge: JobsBridgePage?
     private weak var model: JobsLabModel?
 
     func update(model: JobsLabModel) {
         self.model = model
+        if model.isBridge {
+            if bridge == nil {
+                bridge = JobsBridgePage()
+                bridge?.attach(to: self)
+            }
+            bridge?.update(language: model.preferences.languageCode)
+            setAccessibilityElement(false)
+            return
+        }
+        bridge?.detach()
+        bridge = nil
         setAccessibilityElement(true)
         setAccessibilityRole(.image)
         setAccessibilityLabel(model.title(at: model.selected))
@@ -24,11 +36,14 @@ final class JobsLabPreview: NSView {
 
     override func viewDidChangeEffectiveAppearance() {
         super.viewDidChangeEffectiveAppearance()
+        if let model {
+            bridge?.update(language: model.preferences.languageCode)
+        }
         needsDisplay = true
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        guard let model else {
+        guard let model, !model.isBridge else {
             return
         }
         let accent = NSColor.controlAccentColor

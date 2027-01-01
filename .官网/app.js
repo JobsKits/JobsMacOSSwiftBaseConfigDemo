@@ -2,6 +2,8 @@
 
 const translations = {
   "zh-Hans": {
+    "bridge": "跨端交互",
+    "bridgeHint": "先试网页回传，再连接 Unity WebGL 或 Flutter Web。",
     "labs": "桌面实验",
     "window": "窗口布局",
     "files": "文件面板",
@@ -50,6 +52,8 @@ const translations = {
     "system": "跟随系统"
   },
   "zh-Hant": {
+    "bridge": "跨端互動",
+    "bridgeHint": "先試網頁回傳，再連接 Unity WebGL 或 Flutter Web。",
     "labs": "桌面實驗",
     "window": "視窗佈局",
     "files": "檔案面板",
@@ -98,6 +102,8 @@ const translations = {
     "system": "跟隨系統"
   },
   "bo": {
+    "bridge": "བརྒྱུད་འབྲེལ།",
+    "bridgeHint": "དྲ་ངོས་ཀྱི་ལན་ཚོད་ལྟ་བྱས་རྗེས་ Unity WebGL ཡང་ན་ Flutter Web སྦྲེལ།",
     "labs": "ཅོག་ངོས་ཚོད་ལྟ།",
     "window": "སྒེའུ་ཁུང་སྒྲིག་སྟངས།",
     "files": "ཡིག་ཆ།",
@@ -146,6 +152,8 @@ const translations = {
     "system": "མ་ལག་ལྟར།"
   },
   "en": {
+    "bridge": "App bridges",
+    "bridgeHint": "Try a web reply, then connect Unity WebGL or Flutter Web.",
     "labs": "Desktop labs",
     "window": "Window layout",
     "files": "File panels",
@@ -194,6 +202,8 @@ const translations = {
     "system": "System"
   },
   "ja": {
+    "bridge": "相互通信",
+    "bridgeHint": "Web の返信を試してから Unity WebGL または Flutter Web に接続します。",
     "labs": "デスクトップ実験",
     "window": "ウィンドウ配置",
     "files": "ファイル操作",
@@ -242,6 +252,8 @@ const translations = {
     "system": "システムに従う"
   },
   "fr": {
+    "bridge": "Échanges",
+    "bridgeHint": "Testez la réponse de la page, puis connectez Unity WebGL ou Flutter Web.",
     "labs": "Ateliers",
     "window": "Fenêtres",
     "files": "Fichiers",
@@ -290,6 +302,8 @@ const translations = {
     "system": "Système"
   },
   "es": {
+    "bridge": "Interacción",
+    "bridgeHint": "Prueba la respuesta web y conecta Unity WebGL o Flutter Web.",
     "labs": "Laboratorio",
     "window": "Ventanas",
     "files": "Archivos",
@@ -338,6 +352,8 @@ const translations = {
     "system": "Sistema"
   },
   "de": {
+    "bridge": "Austausch",
+    "bridgeHint": "Teste die Antwort der Webseite und verbinde Unity WebGL oder Flutter Web.",
     "labs": "Experimente",
     "window": "Fenster",
     "files": "Dateien",
@@ -386,6 +402,8 @@ const translations = {
     "system": "System"
   },
   "ru": {
+    "bridge": "Связь",
+    "bridgeHint": "Проверьте ответ страницы, затем подключите Unity WebGL или Flutter Web.",
     "labs": "Практикум",
     "window": "Окна",
     "files": "Файлы",
@@ -434,6 +452,8 @@ const translations = {
     "system": "Системная"
   },
   "ko": {
+    "bridge": "앱 통신",
+    "bridgeHint": "웹 응답을 확인하고 Unity WebGL 또는 Flutter Web에 연결하세요.",
     "labs": "데스크톱 실험",
     "window": "윈도우 배치",
     "files": "파일 패널",
@@ -490,14 +510,15 @@ const theme = $('#theme')
 const language = $('#language')
 const media = matchMedia('(prefers-color-scheme: dark)')
 const choices = all('.pick')
-const modules = ['JobsMacWindow', 'JobsMacFiles', 'JobsMacPasteboard', 'JobsMacStatusItem', 'JobsMacPreferences']
-const routes = ['window', 'files', 'board', 'menu', 'prefs']
+const modules = ['JobsMacWindow', 'JobsMacFiles', 'JobsMacPasteboard', 'JobsMacStatusItem', 'WKWebView']
+const routes = ['window', 'files', 'board', 'menu', 'bridge']
 const preference = key => 'JobsMacOSSwiftBaseConfigDemo.' + key
 let text
 let selected = 0
 
 function applyTheme() {
   root.toggleAttribute('data-dark', theme.value === 'dark' || (theme.value === 'system' && media.matches))
+  session?.update()
 }
 
 function locale() {
@@ -582,7 +603,8 @@ const actions = [
   ['left', 'center', 'right', 'restore', 'pin'],
   ['open', 'save'],
   ['read', 'write', 'clear'],
-  ['add', 'remove', 'minimize', 'show']
+  ['add', 'remove', 'minimize', 'show'],
+  []
 ]
 const drafts = {files: 'Hello, macOS!', board: 'Hello, Jobs!'}
 const notices = {window: 'ready', files: 'noFile', board: 'ready', menu: 'off'}
@@ -626,6 +648,45 @@ function draw(view, i) {
   }
 }
 
+// 仅接收本示例帧的有限消息。文件预览使用不透明来源，仍核对发送窗口。
+function connectBridge(frame) {
+  const target = location.protocol === 'file:' ? '*' : location.origin
+  let count = 0
+  const receive = event => {
+    if (event.source !== frame.contentWindow || event.origin !== (target === '*' ? 'null' : location.origin) ||
+        typeof event.data !== 'string' || event.data.length > 28) return
+    const match = /^jobs:([1-9][0-9]{0,8}):(web|unity|flutter):(click|reply)$/.exec(event.data)
+    if (match) event.source.postMessage('jobs:ack:' + match[1] + ':' + ++count, target)
+  }
+  const update = () => frame.contentWindow.postMessage('jobs:appearance:' + root.lang + ':' + (root.hasAttribute('data-dark') ? 'dark' : 'light'), target)
+  window.addEventListener('message', receive)
+  frame.addEventListener('load', update)
+  return {
+    update,
+    close() {
+      window.removeEventListener('message', receive)
+      frame.removeEventListener('load', update)
+    }
+  }
+}
+let session
+function showBridge(active) {
+  preview.hidden = active
+  if (active && !session) {
+    const frame = document.createElement('iframe')
+    frame.title = 'Unity · Web · Flutter'
+    frame.src = './Bridge.html'
+    session = connectBridge(frame)
+    preview.after(frame)
+  } else if (!active && session) {
+    session.close()
+    session = undefined
+    $('.stage iframe').remove()
+  } else {
+    session?.update()
+  }
+}
+
 function render() {
   draw(hero, 0)
   const route = routes[selected]
@@ -643,11 +704,13 @@ function render() {
   preview.querySelector('.frame').classList.toggle('pinned', pinned && selected === 0)
   const module = modules[selected]
   $('.instructions .detail span').textContent = module
-  $('.instructions .detail').href = '../JobsModules/.官网/index.html#' + module
+  const bridge = route === 'bridge'
+  showBridge(bridge)
+  $('.instructions .detail').href = bridge ? './Bridge.html' : '../JobsModules/.官网/index.html#' + module
   const message = file && selected === 1 && notices.files === 'open'
     ? [file.name, file.size.toLocaleString(root.lang) + ' B', new Date(file.lastModified).toLocaleDateString(root.lang)].join(' · ')
     : text[notices[route]]
-  $('#feedback').textContent = message
+  $('#feedback').textContent = bridge ? 'Unity · Web · Flutter' : message
   for (const btn of all('.instructions button')) {
     const action = btn.dataset.action
     btn.hidden = !actions[selected].includes(action)
@@ -659,7 +722,7 @@ function render() {
       btn.setAttribute('aria-pressed', pinned)
     }
   }
-  draw(preview, selected)
+  if (!bridge) draw(preview, selected)
 }
 
 function act(action) {

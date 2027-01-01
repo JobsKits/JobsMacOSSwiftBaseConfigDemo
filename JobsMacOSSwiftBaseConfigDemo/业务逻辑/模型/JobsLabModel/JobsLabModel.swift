@@ -22,15 +22,18 @@ final class JobsLabModel: NSObject,
     private static let keys = ["window",
                                "files",
                                "board",
-                               "menu"]
+                               "menu",
+                               "bridge"]
     private static let symbols = ["macwindow",
                                   "folder",
                                   "doc.on.clipboard",
-                                  "menubar.rectangle"]
+                                  "menubar.rectangle",
+                                  "arrow.left.arrow.right"]
     private static let modules = ["JobsMacWindow",
                                   "JobsMacFiles",
                                   "JobsMacPasteboard",
-                                  "JobsMacStatusItem"]
+                                  "JobsMacStatusItem",
+                                  "WKWebView"]
     let preferences = JobsMacPreferences()
     let layout = JobsMacWindow()
     let board = JobsMacPasteboard()
@@ -81,6 +84,10 @@ final class JobsLabModel: NSObject,
 
     var subtitle: String {
         return text(Self.keys[selected] + "Hint")
+    }
+
+    var isBridge: Bool {
+        return Self.keys[selected] == "bridge"
     }
 
     var isEditing: Bool {

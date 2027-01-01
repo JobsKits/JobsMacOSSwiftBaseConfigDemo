@@ -28,6 +28,7 @@ macos_application(
     resources = [
         HOST + "/其他/Resources/Jobs.icns",
         HOST + "/其他/Resources/LabStrings.json",
+        HOST + "/其他/Resources/JobsBridgeDemo.html",
     ],
     version = ":Version",
     visibility = ["//visibility:public"],

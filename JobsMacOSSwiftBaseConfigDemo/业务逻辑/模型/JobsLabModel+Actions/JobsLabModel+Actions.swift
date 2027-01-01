@@ -31,6 +31,9 @@ extension JobsLabModel {
             return ["read",
                     "write",
                     "clear"]
+        /// 网页自己呈现控件，避免显示菜单栏操作。
+        case 4:
+            return []
         /// 菜单栏项目按需存在。
         default:
             return [statusItem.isVisible ? "remove" : "add",
@@ -165,6 +168,9 @@ extension JobsLabModel {
             let prefix = ["read",
                           "write"].contains(boardNotice) ? "✓  " : ""
             return prefix + text(boardNotice)
+        /// 回执在当前会话内由网页展示。
+        case 4:
+            return ""
         /// 菜单栏状态来自实际系统项。
         default:
             return text(statusItem.isVisible ? "on" : "off")

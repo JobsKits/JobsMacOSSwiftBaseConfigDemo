@@ -27,7 +27,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：56（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：59（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <u>[**Swift**](https://www.swift.org/)</u> + [**AppKit**](https://developer.apple.com/documentation/appkit) 原生桌面靶场。先在工程根目录运行 `pod install --no-repo-update`，用 [**Xcode**](https://developer.apple.com/xcode/) 打开 [JobsMacOSSwiftBaseConfigDemo.xcworkspace](./JobsMacOSSwiftBaseConfigDemo.xcworkspace)，选择 `JobsMacOSSwift` 和 `My Mac`，按 `⌘R` 运行。
 
@@ -42,7 +42,7 @@
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、桌面实验 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-点击左栏或按 `⌘1` 到 `⌘4` 切换。应用只操作自己的主窗口和用户主动选择的内容。
+点击左栏或按 `⌘1` 到 `⌘5` 切换。应用只操作自己的主窗口和用户主动选择的内容。
 
 | 快捷键 | 入口 | 试一试 | 边界 |
 | --- | --- | --- | --- |
@@ -50,6 +50,11 @@
 | ⌘2 | [文件面板](./JobsModules/JobsMacFiles/README.md) | 选择文件查看属性，在 Finder 定位。编辑下方草稿，另存 UTF-8 文本 | 选文件不加载正文。确认覆盖才会替换已有文件。取消保留上次选择 |
 | ⌘3 | [剪贴板](./JobsModules/JobsMacPasteboard/README.md) | 读取文本或写入非空草稿，清空输入仅改本页 | 写入会覆盖系统剪贴板。无文本时保留输入，退出不留历史 |
 | ⌘4 | [菜单栏](./JobsModules/JobsMacStatusItem/README.md) | 添加图标、最小化，再从图标菜单显示主窗或移除图标 | 初始关闭。关闭主窗口时退出应用并释放图标 |
+| ⌘5 | [跨端交互](./JobsMacOSSwiftBaseConfigDemo/业务逻辑/界面/JobsBridgePage/JobsBridgePage.swift) | 在[随包网页](./JobsMacOSSwiftBaseConfigDemo/其他/Resources/JobsBridgeDemo.html)体验 Unity、Web 和 Flutter 消息往返 | 默认离线，连接时才访问指定地址 |
+
+选择 Web，点「发送 +1」，检查宿主回执。切到 Unity 或 Flutter 时，默认先在本地演练。要加载真实引擎，使用支持 `jobs.v1` 消息的 Unity WebGL 或 Flutter Web 构建页。两个示例工程位于 JobsBaseConfig 的 `.Scripts/BridgeDemo/`。构建后在父仓根目录运行 `node .Scripts/BridgeDemo/serve.mjs`，再点「连接」。默认端口分别为 `8766` 和 `8767`。回环地址指当前设备，跨设备调试请填入可访问的 HTTPS 地址。
+
+连接成功后，网页发出 `increment`，引擎以相同编号返回 `result`。网页再通过 `jobsBridge` 通知宿主，宿主校验消息并通过 `jobsHostAck` 返回编号及会话累计次数。切换引擎断开当前连接，退出实验清除计数。
 
 右上角的[偏好条](./JobsModules/JobsMacPreferences/README.md)提供白天、黑夜、跟随系统和液态玻璃。支持简体中文、繁体中文、藏文、英文、日文、法文、西班牙文、德文、俄文、韩文及跟随系统。两项均默认跟随系统。玻璃使用系统材质，启用减少透明度或高对比度时回退。
 

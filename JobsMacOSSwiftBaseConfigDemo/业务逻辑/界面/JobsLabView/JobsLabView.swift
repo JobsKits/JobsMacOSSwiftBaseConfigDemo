@@ -30,7 +30,7 @@ final class JobsLabView: NSView,
     private let draftLabel = NSTextField.makeLabel(weight: .medium)
     private let feedback = NSTextField.makeLabel(secondary: true)
     private let editor = NSScrollView.makeEditor()
-    private lazy var navigation = (0..<4).map { index in
+    private lazy var navigation = (0..<5).map { index in
         JobsLabButton.make(identifier: "lab.nav.\(index)") { [weak self] in
             self?.model.select(index)
         }.byNavigationStyle()
@@ -104,6 +104,7 @@ final class JobsLabView: NSView,
         module.stringValue = model.module(at: model.selected)
         title.stringValue = model.title(at: model.selected)
         hint.stringValue = model.subtitle
+        feedback.isHidden = model.isBridge
         feedback.stringValue = model.feedback
         feedback.toolTip = model.feedback
         draftLabel.stringValue = model.draftLabel
@@ -196,6 +197,14 @@ final class JobsLabView: NSView,
               116,
               contentWidth,
               42)
+        if model.isBridge {
+            place(model.previewView,
+                  left,
+                  158,
+                  contentWidth,
+                  max(0, height - 178))
+            return
+        }
         let previewHeight = min(model.isEditing ? 184 : 254, height - (model.isEditing ? 404 : 302))
         place(model.previewView,
               left,

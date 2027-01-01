@@ -9,18 +9,21 @@
 /* Begin PBXBuildFile section */
 		153036BCB6A562EA3188FD36 /* Jobs.icns in Resources */ = {isa = PBXBuildFile; fileRef = 5C2FCCB357390E6F6D96EB0E /* Jobs.icns */; };
 		16031F92635A34E5AC72A45F /* JobsLabButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 511C244CBBC4DDE835595583 /* JobsLabButton.swift */; };
+		287E0383B9986A6BA8E24F1A /* JobsBridgePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D35111819DD9499AE6DCF8F /* JobsBridgePage.swift */; };
 		3595143A1F89497A8B4E6A9F /* JobsLabModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE735F18257B5BE210A9378B /* JobsLabModel.swift */; };
 		4536C1854944D3D81AF28544 /* LabStrings.json in Resources */ = {isa = PBXBuildFile; fileRef = 6741D06352BEEC3F23C20B04 /* LabStrings.json */; };
 		4D4760B8BE305A931F0DC78B /* JobsLabModel+Actions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E8AEE9D643A828A74F7204A /* JobsLabModel+Actions.swift */; };
 		7628D88EB62805BF846B4BA7 /* JobsLabPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7093EC530FC5EC83AAE688C /* JobsLabPreview.swift */; };
 		AB207CBF3DE13BBF5EC9A97F /* Pods_JobsMacOSSwift.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F998FEC4745062CE94BE4E6C /* Pods_JobsMacOSSwift.framework */; };
 		B193DBAF99CD5BDB39CF58B0 /* JobsLabModel+Menu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A715430B434A4854AFE8471 /* JobsLabModel+Menu.swift */; };
+		C84B930E1EF474625AF5FBBB /* JobsBridgeDemo.html in Resources */ = {isa = PBXBuildFile; fileRef = 041F22D3327B9AEF9CCAEB1D /* JobsBridgeDemo.html */; };
 		DD7CA4B94175E742FF1FC28C /* JobsAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9A1106AF8E0E73BD0492759 /* JobsAppDelegate.swift */; };
 		EBC02DC14E95DC782BECFBD5 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7CB28033CF0445113135A6F9 /* Cocoa.framework */; };
 		F0DF02507CF7482BA13133A4 /* JobsLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B846F3D45E6CCF148C893D7 /* JobsLabView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		041F22D3327B9AEF9CCAEB1D /* JobsBridgeDemo.html */ = {isa = PBXFileReference; includeInIndex = 1; path = JobsBridgeDemo.html; sourceTree = "<group>"; };
 		1A715430B434A4854AFE8471 /* JobsLabModel+Menu.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "JobsLabModel+Menu.swift"; sourceTree = "<group>"; };
 		4CDB8EA8C39A9511ACA5857B /* JobsMacOSSwift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobsMacOSSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		511C244CBBC4DDE835595583 /* JobsLabButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobsLabButton.swift; sourceTree = "<group>"; };
@@ -29,6 +32,7 @@
 		6741D06352BEEC3F23C20B04 /* LabStrings.json */ = {isa = PBXFileReference; includeInIndex = 1; path = LabStrings.json; sourceTree = "<group>"; };
 		7CB28033CF0445113135A6F9 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
 		7E8AEE9D643A828A74F7204A /* JobsLabModel+Actions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "JobsLabModel+Actions.swift"; sourceTree = "<group>"; };
+		8D35111819DD9499AE6DCF8F /* JobsBridgePage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobsBridgePage.swift; sourceTree = "<group>"; };
 		C7093EC530FC5EC83AAE688C /* JobsLabPreview.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobsLabPreview.swift; sourceTree = "<group>"; };
 		C9A1106AF8E0E73BD0492759 /* JobsAppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobsAppDelegate.swift; sourceTree = "<group>"; };
 		CE582978787DF41B1B1CB43F /* Pods-JobsMacOSSwift.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsMacOSSwift.debug.xcconfig"; path = "Target Support Files/Pods-JobsMacOSSwift/Pods-JobsMacOSSwift.debug.xcconfig"; sourceTree = "<group>"; };
@@ -76,6 +80,7 @@
 			children = (
 				6741D06352BEEC3F23C20B04 /* LabStrings.json */,
 				5C2FCCB357390E6F6D96EB0E /* Jobs.icns */,
+				041F22D3327B9AEF9CCAEB1D /* JobsBridgeDemo.html */,
 			);
 			name = Resources;
 			path = Resources;
@@ -211,12 +216,22 @@
 			path = "其他";
 			sourceTree = "<group>";
 		};
+		F129D019132BCD0F83F6B06C /* JobsBridgePage */ = {
+			isa = PBXGroup;
+			children = (
+				8D35111819DD9499AE6DCF8F /* JobsBridgePage.swift */,
+			);
+			name = JobsBridgePage;
+			path = JobsBridgePage;
+			sourceTree = "<group>";
+		};
 		F9D57CCFB219C8540CF5452F /* 界面 */ = {
 			isa = PBXGroup;
 			children = (
 				588065EEEE16DFD1D15B5A70 /* JobsLabButton */,
 				BD3686BD3C24D73ABAE64689 /* JobsLabView */,
 				CAF6F1CD623B49024C6CB21A /* JobsLabPreview */,
+				F129D019132BCD0F83F6B06C /* JobsBridgePage */,
 			);
 			name = "界面";
 			path = "界面";
@@ -289,6 +304,7 @@
 			files = (
 				4536C1854944D3D81AF28544 /* LabStrings.json in Resources */,
 				153036BCB6A562EA3188FD36 /* Jobs.icns in Resources */,
+				C84B930E1EF474625AF5FBBB /* JobsBridgeDemo.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -331,6 +347,7 @@
 				B193DBAF99CD5BDB39CF58B0 /* JobsLabModel+Menu.swift in Sources */,
 				3595143A1F89497A8B4E6A9F /* JobsLabModel.swift in Sources */,
 				7628D88EB62805BF846B4BA7 /* JobsLabPreview.swift in Sources */,
+				287E0383B9986A6BA8E24F1A /* JobsBridgePage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

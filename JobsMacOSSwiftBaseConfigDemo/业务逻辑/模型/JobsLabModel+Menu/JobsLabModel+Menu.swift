@@ -35,7 +35,7 @@ extension JobsLabModel {
                          action: selectors[index],
                          keyEquivalent: keys[index])
         }
-        var commands = (0..<4).map { index in
+        var commands = (0..<5).map { index in
             JobsMacCommand(title(at: index),
                            key: String(index + 1)) { [weak self] in
                 self?.select(index)
